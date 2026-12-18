@@ -1,0 +1,34 @@
+{
+  "name": "lynxtron-module-federation",
+  "version": "0.1.0",
+  "private": true,
+  "main": "main.cjs",
+  "engines": {
+    "node": ">=24.11.0"
+  },
+  "packageManager": "pnpm@10.28.0",
+  "scripts": {
+    "build": "pnpm build:catalog && pnpm build:host",
+    "build:catalog": "node scripts/build.mjs catalog",
+    "build:host": "node scripts/build.mjs host",
+    "start": "lynxtron --lynxtron-runtime devtool .",
+    "demo": "pnpm build && pnpm start",
+    "test": "node scripts/test.mjs"
+  },
+  "devDependencies": {
+    "@lynx-js/tasm": "0.0.49",
+    "@rsbuild/core": "2.3.3",
+    "@lynx-js/lynx-core": "0.1.4",
+    "@lynx-js/react": "https://pkg.pr.new/lynx-family/lynx-stack/@lynx-js/react@e353aaa64c82018595c362a6c61d6b6c51a627fc",
+    "@lynx-js/react-rsbuild-plugin": "https://pkg.pr.new/lynx-family/lynx-stack/@lynx-js/react-rsbuild-plugin@e353aaa64c82018595c362a6c61d6b6c51a627fc",
+    "@lynx-js/rspeedy": "https://pkg.pr.new/lynx-family/lynx-stack/@lynx-js/rspeedy@e353aaa64c82018595c362a6c61d6b6c51a627fc",
+    "@lynx-js/web-core": "https://pkg.pr.new/lynx-family/lynx-stack/@lynx-js/web-core@e353aaa64c82018595c362a6c61d6b6c51a627fc",
+    "@lynx-js/template-webpack-plugin": "https://pkg.pr.new/lynx-family/lynx-stack/@lynx-js/template-webpack-plugin@e353aaa64c82018595c362a6c61d6b6c51a627fc",
+    "@lynx-js/css-serializer": "https://pkg.pr.new/lynx-family/lynx-stack/@lynx-js/css-serializer@e353aaa64c82018595c362a6c61d6b6c51a627fc",
+    "@lynx-js/cache-events-webpack-plugin": "https://pkg.pr.new/lynx-family/lynx-stack/@lynx-js/cache-events-webpack-plugin@e353aaa64c82018595c362a6c61d6b6c51a627fc",
+    "@module-federation/lynx": "https://pkg.pr.new/module-federation/core/@module-federation/lynx@4a3a6209a1939c58ed618aa2113299ffa9eee810",
+    "@rspack/core": "https://pkg.pr.new/web-infra-dev/rspack/@rspack/core@12d01ffff687dc14087ef875048249b4bb02c034",
+    "@lynx-js/lynxtron": "0.0.34",
+    "prettier": "3.7.4"
+  }
+}

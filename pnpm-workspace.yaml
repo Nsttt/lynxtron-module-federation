@@ -1,0 +1,3 @@
+# Lynxtron extracts its bundled desktop runtime on first use.
+ignoredBuiltDependencies:
+  - '@lynx-js/lynxtron'

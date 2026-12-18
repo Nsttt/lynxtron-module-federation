@@ -1,0 +1,44 @@
+.card {
+  display: flex;
+  flex-direction: column;
+}
+.card-header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.palette-title {
+  color: #202126;
+  font-size: 36px;
+  font-weight: 700;
+}
+.version {
+  color: #56565d;
+  font-size: 14px;
+}
+.colors {
+  display: flex;
+  flex-direction: row;
+  height: 216px;
+  border-radius: 18px;
+  overflow: hidden;
+}
+.swatch {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-direction: column;
+  padding-bottom: 18px;
+  cursor: pointer;
+}
+.hex {
+  padding: 6px 10px;
+  background-color: #ffffff;
+  border-radius: 16px;
+  color: #24242a;
+  font-size: 13px;
+  font-weight: 600;
+}
