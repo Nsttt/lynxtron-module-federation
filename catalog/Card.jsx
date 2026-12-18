@@ -45,7 +45,7 @@ export default function Card({ onPick, selected }) {
             bindtap={() => onPick(color)}
           >
             <text className="hex">
-              {selected === color ? '✓ ' : ''}
+              {selected.includes(color) ? '✓ ' : ''}
               {color}
             </text>
           </view>

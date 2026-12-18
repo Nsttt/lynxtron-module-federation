@@ -13,7 +13,7 @@ pnpm install --frozen-lockfile
 pnpm demo
 ```
 
-Look for **Desert sunset** and `catalog/Card · v1`. Pick a swatch to send its color back to the host. Close the window, then rebuild only the remote and relaunch.
+Look for **Desert sunset** and `catalog/Card · v1`. Pick swatches to add their colors to the host collection. Pick one again to remove it. Close the window, then rebuild only the remote and relaunch.
 
 ```sh
 pnpm build:catalog v2
@@ -28,7 +28,7 @@ You should now see **Alpine lake** and `catalog/Card · v2`. Run `pnpm build:cat
 pnpm test
 ```
 
-The test builds the host once in `dist/test` and launches two hidden native windows in separate processes, one for each catalog build. It checks the manifest request, container load, lazy bundle URL, module export, component mount and native layout of all five swatches. It fails if the lazy bundle URL stays the same or the host's SHA-256 changes. The interactive build stays untouched.
+The test builds the host once in `dist/test` and launches two hidden native windows in separate processes, one for each catalog build. It checks the manifest request, container load, lazy bundle URL, module export, component mount and native layout of all five swatches and the resized window. It fails if the lazy bundle URL stays the same or the host's SHA-256 changes. The interactive build stays untouched.
 
 ## How it works
 

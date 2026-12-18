@@ -52,6 +52,12 @@ function checkLaunch(version, palette) {
   }
   assert.deepEqual(events('catalog-imported'), [{ version }]);
   assert.deepEqual(events('catalog-mounted'), [{ version, palette }]);
+  const size = lines.findLast((line) => line.startsWith('window-size '));
+  assert.ok(size, 'Window stayed at the loading height');
+  assert.ok(
+    Number(size.split(' ')[2]) >= 400,
+    'Window clips the palette: ' + size,
+  );
   const swatches = events('swatch-layout').filter(
     (rect) => rect.width > 0 && rect.height > 0,
   );

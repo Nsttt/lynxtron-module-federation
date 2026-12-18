@@ -47,10 +47,14 @@ app
       return { url, data: Buffer.alloc(0), statusCode: 1 };
     });
 
+    // Size the native surface to the host after each layout. A fixed-size
+    // window can keep the loading frame after the remote has mounted.
+    const width = 780;
+    let height = 112;
     const win = new LynxWindow({
       title: 'Palette Studio',
-      width: 780,
-      height: 480,
+      width,
+      height,
       useContentSize: true,
       resizable: false,
       show: !smoke,
@@ -72,12 +76,20 @@ app
     win.on('-lynx-message', (name, data) => {
       if (name !== 'swatch-layout' || smoke)
         console.log('renderer', name, JSON.stringify(data));
+      if (name === 'content-size' && Number.isFinite(data?.height)) {
+        const next = Math.min(800, Math.max(112, Math.ceil(data.height)));
+        if (next !== height) {
+          height = next;
+          win.setContentSize(width, height);
+          console.log('window-size', ...win.getContentSize());
+        }
+      }
       if (!smoke) return;
       if (name === 'catalog-failed') app.exit(1);
       if (name === 'catalog-mounted') mounted = true;
       if (name === 'swatch-layout' && data.width > 0 && data.height > 0)
         swatches.add(data.color);
-      if (!finishing && mounted && swatches.size === 5) {
+      if (!finishing && mounted && swatches.size === 5 && height > 112) {
         finishing = true;
         setTimeout(() => app.exit(0), 100);
       }

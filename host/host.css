@@ -1,5 +1,4 @@
 .host {
-  height: 100%;
   padding: 32px 38px;
   display: flex;
   flex-direction: column;
@@ -25,6 +24,11 @@
 }
 .selection {
   margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+}
+.row {
+  margin-top: 12px;
   display: flex;
   flex-direction: row;
   align-items: center;
